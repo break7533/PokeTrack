@@ -64,7 +64,9 @@
         const secretPct = percent(secretCollected, set.secret);
         const totalPct = percent(totalCollected, totalCards);
 
-        const isComplete = basePct >= 100 && (set.secret === 0 || secretPct >= 100);
+        const baseComplete = set.base > 0 && baseCollected >= set.base;
+        const isComplete = baseComplete && (set.secret === 0 || secretCollected >= set.secret);
+        const isBaseComplete = baseComplete && !isComplete;
         const isStarted = totalCollected > 0;
 
         if (isComplete) setsComplete++;
@@ -84,6 +86,7 @@
           totalCards,
           totalPct,
           isComplete,
+          isBaseComplete,
           isStarted
         };
       });
@@ -420,6 +423,7 @@
       sortedSets.forEach((set) => {
         const tr = document.createElement("tr");
         if (set.isComplete) tr.dataset.status = "complete";
+        else if (set.isBaseComplete) tr.dataset.status = "base-complete";
         else if (set.totalPct >= 90) tr.dataset.status = "almost";
         else if (set.isStarted) tr.dataset.status = "started";
         else tr.dataset.status = "untouched";
@@ -427,7 +431,7 @@
         const barColor = getBarColor(set.totalPct);
 
         tr.innerHTML = `
-          <td>${escapeHtml(set.name)}</td>
+          <td>${escapeHtml(set.name)}${set.isBaseComplete ? '<span class="visually-hidden"> — Base complete; secret cards missing</span>' : ""}</td>
           <td class="hide-mobile">${set.baseCollected} / ${set.baseTotal}</td>
           <td class="${pctColorClass(set.basePct)}" data-detail="${set.baseCollected} / ${set.baseTotal}" tabindex="0">${set.basePct}%</td>
           <td class="hide-mobile">${set.secretTotal > 0 ? set.secretCollected + " / " + set.secretTotal : "—"}</td>

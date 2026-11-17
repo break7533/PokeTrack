@@ -465,15 +465,15 @@
     const collected = getCollected(set.id);
 
     const basePct = percent(collected.base, set.base);
+    const baseComplete = set.base > 0 && collected.base >= set.base;
+    const secretComplete = set.secret === 0 || collected.secret >= set.secret;
     const baseBar = node.querySelector(".progress-bar__fill--base");
     baseBar.style.width = basePct + "%";
     baseBar.parentElement.setAttribute("aria-valuenow", String(basePct));
     const basePctEl = node.querySelector(".set__percent--base");
-    basePctEl.textContent = basePct >= 100 ? "✓ 100%" : basePct + "%";
-    basePctEl.classList.toggle("set__percent--done", basePct >= 100);
+    basePctEl.textContent = baseComplete ? "✓ 100%" : basePct + "%";
+    basePctEl.classList.toggle("set__percent--done", baseComplete);
     setBarTint(baseBar, basePct);
-
-    let complete = basePct >= 100;
 
     if (set.secret > 0) {
       const secretPct = percent(collected.secret, set.secret);
@@ -482,14 +482,17 @@
         secretBar.style.width = secretPct + "%";
         secretBar.parentElement.setAttribute("aria-valuenow", String(secretPct));
         const secretPctEl = node.querySelector(".set__percent--secret");
-        secretPctEl.textContent = secretPct >= 100 ? "✓ 100%" : secretPct + "%";
-        secretPctEl.classList.toggle("set__percent--done", secretPct >= 100);
+        secretPctEl.textContent = secretComplete ? "✓ 100%" : secretPct + "%";
+        secretPctEl.classList.toggle("set__percent--done", secretComplete);
         setBarTint(secretBar, secretPct);
       }
-      complete = complete && secretPct >= 100;
     }
 
+    const complete = baseComplete && secretComplete;
+    const baseOnlyComplete = baseComplete && !secretComplete;
     node.classList.toggle("set--complete", complete);
+    node.classList.toggle("set--base-complete", baseOnlyComplete);
+    node.querySelector(".set__status").hidden = !baseOnlyComplete;
 
     if (complete && !node.dataset.wasComplete && initialRenderDone) {
       spawnConfetti(node);

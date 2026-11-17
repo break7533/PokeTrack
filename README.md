@@ -25,6 +25,9 @@ devices via Firebase.
   button required.
 - **Per-set, per-era, and overall progress bars** with color-coded fills
   (red → yellow → green → glowing green at 100%).
+- **Base-complete highlighting** — sets missing secret cards get a distinct
+  green row when secret rows are hidden, and in the statistics era breakdown.
+  Full completion requires every base and secret card.
 - **Collapsible eras** with expand-all / collapse-all controls.
 - **Global "Show secret rows" toggle** in the header — flips every set's
   secret row on/off at once instead of having to expand them one by one. Sets

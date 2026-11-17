@@ -213,6 +213,16 @@
 }
 
 /* Row status colours */
+.era-detail__table tr[data-status="base-complete"],
+.era-detail__table tr[data-status="base-complete"]:hover {
+  background: rgba(20, 184, 136, 0.1);
+  box-shadow: inset 4px 0 #0f9f75;
+}
+html[data-theme="dark"] .era-detail__table tr[data-status="base-complete"],
+html[data-theme="dark"] .era-detail__table tr[data-status="base-complete"]:hover {
+  background: rgba(20, 184, 136, 0.15);
+}
+
 .era-detail__table tr[data-status="complete"] td:first-child {
   color: var(--progress-complete);
   font-weight: 700;
