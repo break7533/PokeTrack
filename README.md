@@ -14,7 +14,7 @@ devices via Firebase.
 
 - **Every English main-series set** — from Base Set (1999) all the way through
   the latest Scarlet & Violet and Mega Evolution expansions, organized by era.
-- **Extras era** — McDonald's Collection 2011–2024, Trick or Trade 2022–2024,
+- **Extras era** — McDonald's Collection 2011–2026, Trick or Trade 2022–2024,
   and SVE/MEE Basic Energies. (Black Star Promos are intentionally excluded —
   ongoing counts make completion an unsolvable target.)
 - **Base + secret tracking** — each set tracks the printed set count and the

@@ -60,8 +60,13 @@ const POKETRACK_BINDERS = [
   {
     id: "ME-02",
     era: "mega-evolution",
-    size: 360,
-    sets: ["me-pitch-black", "me-30th-celebration", "me-delta-reign"]
+    size: 480,
+    sets: [
+      "me-pitch-black",
+      "me-30th-celebration",
+      "me-delta-reign",
+      "me-flowing-fists"
+    ]
   },
 
   // ---------- Scarlet & Violet ----------

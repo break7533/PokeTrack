@@ -5,6 +5,7 @@ _ERAS.push({
     { id: "other-tot-2024", name: "Trick or Trade 2024",        base: 30, secret: 0, symbol: "", fallback: "🎃" },
     { id: "other-tot-2023", name: "Trick or Trade 2023",        base: 30, secret: 0, symbol: "", fallback: "🎃" },
     { id: "other-tot-2022", name: "Trick or Trade 2022",        base: 30, secret: 0, symbol: "", fallback: "🎃" },
+    { id: "other-mcd-2026", name: "McDonald's Collection 2026", base: 15, secret: 0, symbol: `${SYMBOL_BASE}/4/49/SetSymbolMcDonalds_Collection_2026.png`, fallback: "🍟" },
     { id: "other-mcd-2024", name: "McDonald's Collection 2024", base: 15, secret: 0, symbol: `${SYMBOL_BASE}/7/71/SetSymbolMcDonalds_Collection_2024.png`, fallback: "🍟" },
     { id: "other-mcd-2023", name: "McDonald's Collection 2023", base: 15, secret: 0, symbol: `${SYMBOL_BASE}/9/91/SetSymbolMcDonalds_Collection_2023.png`, fallback: "🍟" },
     { id: "other-mcd-2022", name: "McDonald's Collection 2022", base: 15, secret: 0, symbol: `${SYMBOL_BASE}/a/a0/SetSymbolMcDonalds_Collection_2022.png`, fallback: "🍟" },
